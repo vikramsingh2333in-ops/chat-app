@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat + Video Call App</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar with online users -->
+    <div class="sidebar">
+      <div class="user-header">
+        <div class="user-avatar" id="userAvatar"></div>
+        <h2 id="userName">User</h2>
+        <p id="userStatus">Online</p>
+      </div>
+      
+      <div class="online-users">
+        <h3>Online Users</h3>
+        <ul class="user-list" id="userList"></ul>
+      </div>
+    </div>
+    
+    <!-- Main chat area -->
+    <div class="chat-area">
+      <div class="chat-header">
+        <div class="selected-user" id="selectedUser">Select a user to chat</div>
+        <div class="call-buttons">
+          <button class="call-btn audio-call" id="audioCallBtn">
+            <i class="fas fa-phone"></i> Audio
+          </button>
+          <button class="call-btn video-call" id="videoCallBtn">
+            <i class="fas fa-video"></i> Video
+          </button>
+        </div>
+      </div>
+      
+      <div class="chat-messages" id="chatBox"></div>
+      
+      <div class="typing-indicator" id="typingBox"></div>
+      
+      <div class="chat-input">
+        <input type="text" class="message-input" id="msgInput" placeholder="Type a message...">
+        <button class="send-btn" id="sendBtn">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Incoming call popup -->
+  <div class="call-popup hidden" id="incomingCallPopup">
+    <div class="popup-content">
+      <h3 id="callText">Incoming Call</h3>
+      <div class="popup-buttons">
+        <button class="popup-btn accept-btn" id="acceptBtn">
+          <i class="fas fa-phone"></i> Accept
+        </button>
+        <button class="popup-btn reject-btn" id="rejectBtn">
+          <i class="fas fa-times"></i> Reject
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Active call view -->
+  <div class="call-view hidden" id="callView">
+    <div class="call-timer hidden" id="callTimer">00:00</div>
+    
+    <div class="video-container">
+      <video class="remote-video" id="remoteVideo" autoplay playsinline></video>
+      <video class="local-video" id="localVideo" autoplay playsinline muted></video>
+    </div>
+    
+    <div class="call-actions">
+      <button class="action-btn mute-btn" id="muteBtn">
+        <i class="fas fa-microphone"></i>
+      </button>
+      <button class="action-btn video-btn" id="videoBtn">
+        <i class="fas fa-video"></i>
+      </button>
+    </div>
+    
+    <div class="call-controls">
+      <button class="end-call-btn" id="endCallBtn">
+        <i class="fas fa-times"></i> End Call
+      </button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
